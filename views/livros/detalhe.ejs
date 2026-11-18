@@ -1,0 +1,75 @@
+<%- include('../partials/header') %>
+
+<div class="row justify-content-center">
+  <div class="col-lg-9">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="h2 fw-bold text-dark mb-1">
+          <i class="bi bi-book text-primary me-2"></i><%= livro.titulo %>
+        </h1>
+        <p class="text-muted mb-0">Ficha técnica completa da obra.</p>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="/livros/edit/<%= livro._id %>" class="btn btn-outline-primary">
+          <i class="bi bi-pencil me-1"></i>Editar
+        </a>
+        <a href="/livros" class="btn btn-outline-secondary">
+          <i class="bi bi-arrow-left me-1"></i>Voltar à Listagem
+        </a>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 bg-white overflow-hidden p-4 p-md-5">
+      <div class="row g-4 align-items-start">
+        <div class="col-md-4 text-center">
+          <img
+            src="<%= livro.imagem %>"
+            alt="<%= livro.titulo %>"
+            class="img-fluid rounded-3 shadow mb-3"
+            style="max-height: 380px; object-fit: cover;"
+            onerror="this.onerror=null;this.src='/imagens/livro-placeholder.png';"
+          >
+          <div>
+            <span class="badge bg-secondary-subtle text-secondary-emphasis rounded-pill px-3 py-2 text-uppercase fs-6">
+              <%= livro.categoria %>
+            </span>
+          </div>
+        </div>
+
+        <div class="col-md-8">
+          <h2 class="h3 fw-bold text-dark mb-2"><%= livro.titulo %></h2>
+          <p class="fs-5 text-muted mb-3">por <strong class="text-dark"><%= livro.autor %></strong></p>
+
+          <div class="d-flex align-items-baseline gap-3 mb-4">
+            <span class="fs-2 fw-bold text-success"><%= formatarPreco(livro.preco) %></span>
+            <span class="badge bg-light text-dark border px-3 py-2">
+              <i class="bi bi-box-seam me-1"></i><%= livro.estoque %> unidades em estoque
+            </span>
+          </div>
+
+          <div class="list-group list-group-flush mb-4">
+            <div class="list-group-item px-0 d-flex justify-content-between">
+              <span class="text-muted">Código ISBN</span>
+              <code class="fw-bold fs-6"><%= livro.isbn %></code>
+            </div>
+            <div class="list-group-item px-0 d-flex justify-content-between">
+              <span class="text-muted">Identificador MongoDB</span>
+              <span class="font-monospace small text-muted"><%= livro._id %></span>
+            </div>
+            <div class="list-group-item px-0 d-flex justify-content-between">
+              <span class="text-muted">Data de Cadastro</span>
+              <span><%= new Date(livro.createdAt).toLocaleDateString('pt-BR') %></span>
+            </div>
+          </div>
+
+          <h5 class="fw-bold text-dark mb-2">Sinopse / Descrição</h5>
+          <p class="text-secondary leading-relaxed">
+            <%= livro.descricao || 'Nenhuma descrição detalhada cadastrada para esta obra.' %>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

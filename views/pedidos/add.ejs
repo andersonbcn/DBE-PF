@@ -1,0 +1,140 @@
+<%- include('../partials/header') %>
+
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="h2 fw-bold text-dark mb-1">
+          <i class="bi bi-cart-plus-fill text-primary me-2"></i><%= titulo %>
+        </h1>
+        <p class="text-muted mb-0">Lançamento de venda com associação a cliente e livro.</p>
+      </div>
+      <a href="/pedidos" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>Voltar
+      </a>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 bg-white p-4 p-md-5">
+      <% if (erro) { %>
+        <div class="alert alert-danger d-flex align-items-center gap-2" role="alert">
+          <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+          <div><%= erro %></div>
+        </div>
+      <% } %>
+
+      <form method="POST" action="/pedidos" id="formPedido">
+        <div class="mb-3">
+          <label for="clienteNome" class="form-label fw-semibold">Cliente *</label>
+          <select id="clienteNome" name="clienteNome" class="form-select" required>
+            <option value="">Selecione um cliente cadastrado...</option>
+            <% clientes.forEach(c => { %>
+              <option value="<%= c.nome %>" <%= pedido.clienteNome === c.nome ? 'selected' : '' %>>
+                <%= c.nome %> (<%= c.email %>)
+              </option>
+            <% }) %>
+          </select>
+          <div class="form-text">
+            Não encontrou o cliente? <a href="/clientes/add" target="_blank">Cadastre um novo cliente aqui</a>.
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-7">
+            <label for="livroSelect" class="form-label fw-semibold">Livro / Obra *</label>
+            <select id="livroSelect" class="form-select" required onchange="atualizarPrecoLivro(this)">
+              <option value="" data-preco="0">Selecione uma obra...</option>
+              <% livros.forEach(l => { %>
+                <option value="<%= l.titulo %>" data-preco="<%= l.preco %>">
+                  <%= l.titulo %> - <%= formatarPreco(l.preco) %>
+                </option>
+              <% }) %>
+            </select>
+            <input type="hidden" name="livroTitulo" id="livroTitulo">
+          </div>
+          <div class="col-md-5">
+            <label for="precoUnitario" class="form-label fw-semibold">Preço Unitário (R$)</label>
+            <input
+              type="number"
+              step="0.01"
+              id="precoUnitario"
+              name="precoUnitario"
+              class="form-control"
+              required
+              readonly
+            >
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-4">
+            <label for="quantidade" class="form-label fw-semibold">Quantidade *</label>
+            <input
+              type="number"
+              id="quantidade"
+              name="quantidade"
+              class="form-control"
+              min="1"
+              value="1"
+              required
+              oninput="calcularTotalPedido()"
+            >
+          </div>
+          <div class="col-md-4">
+            <label for="status" class="form-label fw-semibold">Status Inicial *</label>
+            <select id="status" name="status" class="form-select" required>
+              <% statusDisponiveis.forEach(s => { %>
+                <option value="<%= s %>" <%= s === 'Pendente' ? 'selected' : '' %>>
+                  <%= s %>
+                </option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold text-muted">Total Previsto</label>
+            <div class="fs-4 fw-bold text-success" id="displayTotal">R$ 0,00</div>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label for="observacoes" class="form-label fw-semibold">Observações de Entrega</label>
+          <textarea
+            id="observacoes"
+            name="observacoes"
+            rows="2"
+            class="form-control"
+            placeholder="Ex.: Entregar em horário comercial, portaria..."
+          ><%= pedido.observacoes || '' %></textarea>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-primary px-4 shadow-sm fw-semibold">
+            <i class="bi bi-check2-circle me-1"></i>Concluir e Lançar Pedido
+          </button>
+          <a href="/pedidos" class="btn btn-outline-secondary px-4">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  function atualizarPrecoLivro(select) {
+    const selectedOption = select.options[select.selectedIndex];
+    const preco = selectedOption.getAttribute('data-preco') || 0;
+    document.getElementById('precoUnitario').value = preco;
+    document.getElementById('livroTitulo').value = selectedOption.value;
+    calcularTotalPedido();
+  }
+
+  function calcularTotalPedido() {
+    const preco = parseFloat(document.getElementById('precoUnitario').value) || 0;
+    const qtd = parseInt(document.getElementById('quantidade').value) || 1;
+    const total = preco * qtd;
+    document.getElementById('displayTotal').innerText = new Intl.NumberFormat('pt-BR', {
+      style: 'currency',
+      currency: 'BRL'
+    }).format(total);
+  }
+</script>
+
+<%- include('../partials/footer') %>

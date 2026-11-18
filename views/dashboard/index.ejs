@@ -1,0 +1,185 @@
+<%- include('../partials/header') %>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+  <div>
+    <h1 class="h2 fw-bold text-dark mb-1">
+      <i class="bi bi-speedometer2 text-primary me-2"></i>Dashboard Administrativo
+    </h1>
+    <p class="text-muted mb-0">Visão geral do e-commerce da livraria Leitura Mágica.</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="/pedidos/add" class="btn btn-primary shadow-sm">
+      <i class="bi bi-cart-plus me-1"></i>Novo Pedido
+    </a>
+  </div>
+</div>
+
+<!-- Cards com Métricas Principais -->
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3">
+    <div class="card card-metric shadow-sm bg-white p-3 border-start border-4 border-success">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <span class="text-muted text-uppercase small fw-semibold">Faturamento</span>
+          <h3 class="fw-bold text-success mb-0 mt-1"><%= formatarPreco(metricas.faturamentoTotal) %></h3>
+          <span class="small text-muted">Pedidos ativos</span>
+        </div>
+        <div class="metric-icon text-success">
+          <i class="bi bi-cash-stack"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-xl-3">
+    <div class="card card-metric shadow-sm bg-white p-3 border-start border-4 border-primary">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <span class="text-muted text-uppercase small fw-semibold">Total de Pedidos</span>
+          <h3 class="fw-bold text-primary mb-0 mt-1"><%= metricas.totalPedidos %></h3>
+          <a href="/pedidos" class="small text-decoration-none">Ver pedidos &rarr;</a>
+        </div>
+        <div class="metric-icon text-primary">
+          <i class="bi bi-bag-check-fill"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-xl-3">
+    <div class="card card-metric shadow-sm bg-white p-3 border-start border-4 border-warning">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <span class="text-muted text-uppercase small fw-semibold">Livros no Acervo</span>
+          <h3 class="fw-bold text-warning mb-0 mt-1"><%= metricas.totalLivros %></h3>
+          <a href="/livros" class="small text-decoration-none">Ver acervo &rarr;</a>
+        </div>
+        <div class="metric-icon text-warning">
+          <i class="bi bi-journal-bookmark-fill"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-xl-3">
+    <div class="card card-metric shadow-sm bg-white p-3 border-start border-4 border-info">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <span class="text-muted text-uppercase small fw-semibold">Clientes Ativos</span>
+          <h3 class="fw-bold text-info mb-0 mt-1"><%= metricas.totalClientes %></h3>
+          <a href="/clientes" class="small text-decoration-none">Ver clientes &rarr;</a>
+        </div>
+        <div class="metric-icon text-info">
+          <i class="bi bi-people-fill"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Ações Rápidas de Gerenciamento -->
+<div class="card border-0 shadow-sm rounded-4 mb-4 bg-white">
+  <div class="card-body p-4">
+    <h5 class="fw-bold text-dark mb-3">
+      <i class="bi bi-lightning-charge-fill text-warning me-2"></i>Ações Rápidas de Gerenciamento
+    </h5>
+    <div class="row g-2">
+      <div class="col-md-4">
+        <a href="/livros/add" class="btn btn-outline-primary w-100 py-3 text-start d-flex align-items-center rounded-3">
+          <i class="bi bi-plus-circle fs-3 me-3 text-primary"></i>
+          <div>
+            <div class="fw-bold">Cadastrar Novo Livro</div>
+            <small class="text-muted">Adicionar obra com título, autor e capa</small>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4">
+        <a href="/clientes/add" class="btn btn-outline-info w-100 py-3 text-start d-flex align-items-center rounded-3">
+          <i class="bi bi-person-plus-fill fs-3 me-3 text-info"></i>
+          <div>
+            <div class="fw-bold text-dark">Cadastrar Novo Cliente</div>
+            <small class="text-muted">Registrar cliente e endereço de entrega</small>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4">
+        <a href="/pedidos/add" class="btn btn-outline-success w-100 py-3 text-start d-flex align-items-center rounded-3">
+          <i class="bi bi-cart-plus-fill fs-3 me-3 text-success"></i>
+          <div>
+            <div class="fw-bold text-dark">Registrar Novo Pedido</div>
+            <small class="text-muted">Lançar venda para cliente do sistema</small>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Tabela de Pedidos Recentes -->
+<div class="card table-card">
+  <div class="card-header bg-dark text-white py-3 px-4 d-flex justify-content-between align-items-center">
+    <h5 class="mb-0 fw-bold">
+      <i class="bi bi-clock-history me-2 text-warning"></i>Últimos Pedidos Registrados
+    </h5>
+    <a href="/pedidos" class="btn btn-sm btn-outline-light">
+      Ver todos os pedidos <i class="bi bi-arrow-right ms-1"></i>
+    </a>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-striped table-hover mb-0 align-middle">
+      <thead>
+        <tr>
+          <th>Número</th>
+          <th>Data</th>
+          <th>Cliente</th>
+          <th>Status</th>
+          <th class="text-end">Valor Total</th>
+          <th class="text-center">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (ultimosPedidos && ultimosPedidos.length > 0) { %>
+          <% ultimosPedidos.forEach(p => { %>
+            <tr>
+              <td>
+                <span class="badge bg-secondary-subtle text-secondary-emphasis fw-bold">
+                  #<%= p.numero %>
+                </span>
+              </td>
+              <td><%= new Date(p.data).toLocaleDateString('pt-BR') %></td>
+              <td class="fw-semibold"><%= p.clienteNome %></td>
+              <td>
+                <% if (p.status === 'Entregue') { %>
+                  <span class="badge bg-success-subtle text-success-emphasis rounded-pill px-3 py-1">Entregue</span>
+                <% } else if (p.status === 'Enviado') { %>
+                  <span class="badge bg-info-subtle text-info-emphasis rounded-pill px-3 py-1">Enviado</span>
+                <% } else if (p.status === 'Pendente') { %>
+                  <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3 py-1">Pendente</span>
+                <% } else { %>
+                  <span class="badge bg-danger-subtle text-danger-emphasis rounded-pill px-3 py-1">Cancelado</span>
+                <% } %>
+              </td>
+              <td class="text-end fw-bold text-success"><%= formatarPreco(p.total) %></td>
+              <td class="text-center">
+                <a href="/pedidos/detalhe/<%= p._id %>" class="btn btn-sm btn-outline-secondary me-1" title="Visualizar Detalhes">
+                  <i class="bi bi-eye"></i>
+                </a>
+                <a href="/pedidos/edit/<%= p._id %>" class="btn btn-sm btn-outline-primary" title="Editar Pedido">
+                  <i class="bi bi-pencil"></i>
+                </a>
+              </td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr>
+            <td colspan="6" class="text-center py-4 text-muted">
+              Nenhum pedido registrado até o momento.
+            </td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

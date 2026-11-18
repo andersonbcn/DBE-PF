@@ -1,0 +1,109 @@
+<%- include('../partials/header') %>
+
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="h2 fw-bold text-dark mb-1">
+          <i class="bi bi-pencil-square text-primary me-2"></i><%= titulo %>
+        </h1>
+        <p class="text-muted mb-0">Atualize o status ou observações do pedido.</p>
+      </div>
+      <a href="/pedidos" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>Voltar
+      </a>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 bg-white p-4 p-md-5">
+      <% if (erro) { %>
+        <div class="alert alert-danger d-flex align-items-center gap-2" role="alert">
+          <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+          <div><%= erro %></div>
+        </div>
+      <% } %>
+
+      <form method="POST" action="/pedidos/edit/<%= pedido._id %>">
+        <!-- Campo Read-only de ID conforme as aulas da Semana 5/6 -->
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label for="id" class="form-label fw-semibold text-muted">ID do Registro (MongoDB)</label>
+            <input
+              type="text"
+              id="id"
+              name="id"
+              class="form-control bg-light text-muted font-monospace"
+              value="<%= pedido._id %>"
+              readonly
+            >
+          </div>
+          <div class="col-md-6">
+            <label for="numero" class="form-label fw-semibold text-muted">Número do Pedido</label>
+            <input
+              type="text"
+              id="numero"
+              name="numero"
+              class="form-control bg-light text-muted font-monospace fw-bold"
+              value="#<%= pedido.numero %>"
+              readonly
+            >
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold text-muted">Cliente Associado</label>
+          <input
+            type="text"
+            class="form-control bg-light text-muted"
+            value="<%= pedido.clienteNome %>"
+            readonly
+          >
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label for="status" class="form-label fw-semibold">Status do Pedido *</label>
+            <select id="status" name="status" class="form-select" required>
+              <% statusDisponiveis.forEach(s => { %>
+                <option value="<%= s %>" <%= pedido.status === s ? 'selected' : '' %>>
+                  <%= s %>
+                </option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label for="total" class="form-label fw-semibold">Valor Total (R$) *</label>
+            <input
+              type="number"
+              step="0.01"
+              id="total"
+              name="total"
+              class="form-control"
+              required
+              min="0"
+              value="<%= pedido.total %>"
+            >
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label for="observacoes" class="form-label fw-semibold">Observações / Instruções de Entrega</label>
+          <textarea
+            id="observacoes"
+            name="observacoes"
+            rows="3"
+            class="form-control"
+          ><%= pedido.observacoes || '' %></textarea>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-primary px-4 shadow-sm fw-semibold">
+            <i class="bi bi-check2-circle me-1"></i>Salvar Alterações
+          </button>
+          <a href="/pedidos" class="btn btn-outline-secondary px-4">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

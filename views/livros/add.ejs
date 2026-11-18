@@ -1,0 +1,144 @@
+<%- include('../partials/header') %>
+
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="h2 fw-bold text-dark mb-1">
+          <i class="bi bi-plus-circle-fill text-primary me-2"></i><%= titulo %>
+        </h1>
+        <p class="text-muted mb-0">Preencha os dados da obra para incluir no catálogo.</p>
+      </div>
+      <a href="/livros" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>Voltar
+      </a>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 bg-white p-4 p-md-5">
+      <% if (erro) { %>
+        <div class="alert alert-danger d-flex align-items-center gap-2" role="alert">
+          <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+          <div><%= erro %></div>
+        </div>
+      <% } %>
+
+      <form method="POST" action="/livros">
+        <div class="mb-3">
+          <label for="titulo" class="form-label fw-semibold">Título do Livro *</label>
+          <input
+            type="text"
+            id="titulo"
+            name="titulo"
+            class="form-control"
+            required
+            maxlength="180"
+            placeholder="Ex.: A Chave de Ébano"
+            value="<%= livro.titulo || '' %>"
+            autofocus
+          >
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label for="autor" class="form-label fw-semibold">Autor *</label>
+            <input
+              type="text"
+              id="autor"
+              name="autor"
+              class="form-control"
+              required
+              maxlength="120"
+              placeholder="Ex.: Gustavo Lima"
+              value="<%= livro.autor || '' %>"
+            >
+          </div>
+          <div class="col-md-6">
+            <label for="isbn" class="form-label fw-semibold">ISBN *</label>
+            <input
+              type="text"
+              id="isbn"
+              name="isbn"
+              class="form-control"
+              required
+              placeholder="Ex.: 978-85-12345-01-2"
+              value="<%= livro.isbn || '' %>"
+            >
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-4">
+            <label for="categoria" class="form-label fw-semibold">Categoria *</label>
+            <select id="categoria" name="categoria" class="form-select" required>
+              <option value="">Selecione...</option>
+              <% categorias.forEach(cat => { %>
+                <option value="<%= cat %>" <%= livro.categoria === cat ? 'selected' : '' %>>
+                  <%= cat.toUpperCase() %>
+                </option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label for="preco" class="form-label fw-semibold">Preço (R$) *</label>
+            <input
+              type="number"
+              id="preco"
+              name="preco"
+              class="form-control"
+              required
+              min="0"
+              step="0.01"
+              placeholder="0.00"
+              value="<%= livro.preco || '' %>"
+            >
+          </div>
+          <div class="col-md-4">
+            <label for="estoque" class="form-label fw-semibold">Estoque *</label>
+            <input
+              type="number"
+              id="estoque"
+              name="estoque"
+              class="form-control"
+              required
+              min="0"
+              value="<%= livro.estoque !== undefined ? livro.estoque : 10 %>"
+            >
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="imagem" class="form-label fw-semibold">Caminho / URL da Capa</label>
+          <input
+            type="text"
+            id="imagem"
+            name="imagem"
+            class="form-control"
+            placeholder="/imagens/nome_da_capa.png ou URL da imagem"
+            value="<%= livro.imagem || '' %>"
+          >
+          <div class="form-text">Deixe em branco para usar a imagem padrão do sistema.</div>
+        </div>
+
+        <div class="mb-4">
+          <label for="descricao" class="form-label fw-semibold">Sinopse / Descrição</label>
+          <textarea
+            id="descricao"
+            name="descricao"
+            rows="3"
+            class="form-control"
+            placeholder="Resumo ou descrição do livro..."
+          ><%= livro.descricao || '' %></textarea>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-primary px-4 shadow-sm fw-semibold">
+            <i class="bi bi-check2-circle me-1"></i>Salvar Livro
+          </button>
+          <a href="/livros" class="btn btn-outline-secondary px-4">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

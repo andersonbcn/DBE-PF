@@ -1,0 +1,34 @@
+{
+  "name": "dbe-projeto-final",
+  "version": "1.0.0",
+  "description": "Sistema Administrativo de E-commerce - Livraria Leitura Mágica (Node.js, Express, EJS e MongoDB) - DBE Projeto Final",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "seed": "node seed.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://gitea.tsiad.com.br/anderson/DBE-PF.git"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "ejs",
+    "mongodb",
+    "mongoose",
+    "bootstrap5",
+    "ecommerce",
+    "livraria",
+    "dbe"
+  ],
+  "author": "Anderson Valadares Pinto <anderson.bcn@gmail.com>",
+  "license": "MIT",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "mongoose": "^8.19.1"
+  }
+}

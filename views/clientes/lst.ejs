@@ -1,0 +1,118 @@
+<%- include('../partials/header') %>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+  <div>
+    <h1 class="h2 fw-bold text-dark mb-1">
+      <i class="bi bi-people-fill text-primary me-2"></i>Cadastro de Clientes
+    </h1>
+    <p class="text-muted mb-0">Gerencie os clientes registrados na livraria.</p>
+  </div>
+  <a href="/clientes/add" class="btn btn-primary shadow-sm">
+    <i class="bi bi-person-plus-fill me-1"></i>Cadastrar Novo Cliente
+  </a>
+</div>
+
+<!-- Barra de Pesquisa / Filtro (via POST com RegExp) -->
+<div class="card border-0 shadow-sm rounded-4 mb-4 bg-white">
+  <div class="card-body p-3">
+    <form method="POST" action="/clientes/lst" class="row g-2 align-items-center">
+      <div class="col-md-9 col-lg-10">
+        <div class="input-group">
+          <span class="input-group-text bg-light border-end-0">
+            <i class="bi bi-search text-muted"></i>
+          </span>
+          <input
+            type="text"
+            name="pesquisar"
+            class="form-control border-start-0"
+            placeholder="Pesquisar por nome do cliente..."
+            value="<%= pesquisar || '' %>"
+            autocomplete="off"
+          >
+        </div>
+      </div>
+      <div class="col-md-3 col-lg-2 d-flex gap-2">
+        <input type="submit" value="Buscar" class="btn btn-primary w-100 fw-semibold">
+        <% if (pesquisar) { %>
+          <a href="/clientes" class="btn btn-outline-secondary" title="Limpar Filtro">
+            <i class="bi bi-x-lg"></i>
+          </a>
+        <% } %>
+      </div>
+    </form>
+    <% if (pesquisar) { %>
+      <div class="mt-2 small text-muted">
+        Exibindo resultados para: <strong>"<%= pesquisar %>"</strong> (<%= clientes.length %> encontrado(s))
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<!-- Tabela de Clientes -->
+<div class="card table-card">
+  <div class="table-responsive">
+    <table class="table table-striped table-hover mb-0 align-middle">
+      <thead>
+        <tr>
+          <th style="width: 50px;" class="text-center">#</th>
+          <th>Nome</th>
+          <th>CPF</th>
+          <th>E-mail</th>
+          <th>Telefone</th>
+          <th>Cidade / UF</th>
+          <th class="text-center" style="width: 170px;">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (clientes && clientes.length > 0) { %>
+          <% clientes.forEach((cliente, i) => { %>
+            <tr>
+              <td class="text-center text-muted small"><%= i + 1 %></td>
+              <td>
+                <a href="/clientes/detalhe/<%= cliente._id %>" class="fw-bold text-dark text-decoration-none">
+                  <%= cliente.nome %>
+                </a>
+              </td>
+              <td><code><%= cliente.cpf %></code></td>
+              <td><%= cliente.email %></td>
+              <td><%= cliente.telefone || '-' %></td>
+              <td><%= cliente.cidade ? `${cliente.cidade} - ${cliente.estado}` : '-' %></td>
+              <td class="text-center">
+                <div class="btn-group btn-group-sm" role="group">
+                  <a href="/clientes/detalhe/<%= cliente._id %>" class="btn btn-outline-secondary" title="Detalhes">
+                    <i class="bi bi-eye"></i>
+                  </a>
+                  <a href="/clientes/edit/<%= cliente._id %>" class="btn btn-outline-primary" title="Editar">
+                    <i class="bi bi-pencil"></i>
+                  </a>
+                  <a
+                    href="/clientes/del/<%= cliente._id %>"
+                    class="btn btn-outline-danger"
+                    title="Excluir"
+                    onclick="return confirm('Tem certeza que deseja excluir o cliente \'<%= cliente.nome %>\'?');"
+                  >
+                    <i class="bi bi-trash"></i>
+                  </a>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr>
+            <td colspan="7" class="text-center py-5 text-muted">
+              <i class="bi bi-people fs-1 d-block mb-2 text-secondary"></i>
+              <p class="lead mb-2">Nenhum cliente encontrado.</p>
+              <% if (pesquisar) { %>
+                <a href="/clientes" class="btn btn-sm btn-outline-primary">Ver todos os clientes</a>
+              <% } else { %>
+                <a href="/clientes/add" class="btn btn-sm btn-primary">Cadastrar o primeiro cliente</a>
+              <% } %>
+            </td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
