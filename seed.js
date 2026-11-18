@@ -1,4 +1,8 @@
-// Anderson Valadares Pinto (20251PL.TSIAD0018) [SLS]
+﻿// Integrantes do Grupo [Polo SLS]:
+// - Anderson Valadares Pinto (20251PL.TSIAD0018)
+// - Antonio Carlos Davila (20251PL.TSIAD0039)
+// - Leticia Heller Chioato (20251PL.TSIAD0079)
+// - Thainá Farias da Silva (20251PL.TSIAD0074)
 //
 // Popula o MongoDB com o acervo inicial da livraria Leitura Mágica (PI-3)
 // Uso: npm run seed

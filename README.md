@@ -1,6 +1,11 @@
 # DBE-PF - Sistema Administrativo de E-commerce (Livraria Leitura Mágica)
 
-**Aluno:** Anderson Valadares Pinto (20251PL.TSIAD0018) [SLS]  
+**Equipe / Alunos (Polo SLS):**  
+- Anderson Valadares Pinto (20251PL.TSIAD0018)  
+- Antonio Carlos Davila (20251PL.TSIAD0039)  
+- Leticia Heller Chioato (20251PL.TSIAD0079)  
+- Thainá Farias da Silva (20251PL.TSIAD0074)  
+
 **Disciplina:** Desenvolvimento Back-End (DBE) - Projeto Final (Semanas 5 e 6)  
 **Professor:** Prof. Dr. Marcelo Siedler  
 **Aplicação Online:** [https://dbe.tsiad.com.br](https://dbe.tsiad.com.br)  

@@ -24,7 +24,13 @@
     "livraria",
     "dbe"
   ],
-  "author": "Anderson Valadares Pinto <anderson.bcn@gmail.com>",
+  "author": "Anderson Valadares Pinto, Antonio Carlos Davila, Leticia Heller Chioato, Thainá Farias da Silva",
+  "contributors": [
+    "Anderson Valadares Pinto (20251PL.TSIAD0018) [SLS]",
+    "Antonio Carlos Davila (20251PL.TSIAD0039) [SLS]",
+    "Leticia Heller Chioato (20251PL.TSIAD0079) [SLS]",
+    "Thainá Farias da Silva (20251PL.TSIAD0074) [SLS]"
+  ],
   "license": "MIT",
   "dependencies": {
     "ejs": "^3.1.10",
