@@ -28,6 +28,7 @@ A aplicação foi construída sobre a arquitetura MVC (Model-View-Controller) no
 - **MongoDB + Mongoose 8**: Banco de dados NoSQL orientado a documentos com validações de Schemas e métodos nativos (`create`, `find`, `findById`, `findByIdAndUpdate`, `findByIdAndDelete`).
 - **EJS (Embedded JavaScript)**: Mecanismo de templates dinâmicos com componentes padronizados (`partials/header` e `partials/footer`).
 - **Bootstrap 5.3 & Bootstrap Icons (CDN)**: Framework CSS responsivo para uma interface administrativa moderna e acessível.
+- **Progressive Web App (PWA)**: Manifest, Service Worker e splash screens para instalação como app nativo em Android e iOS.
 - **CloudPanel + Cloudflare (VPS)**: Hospedagem em VPS com proxy reverso Nginx e certificado SSL seguro.
 
 ---
@@ -146,13 +147,42 @@ DBE-PF/
 │   │   └── header.ejs      # Navbar responsiva e Bootstrap
 │   └── erro.ejs            # Páginas de erro amigáveis (404 e 500)
 ├── public/
-│   └── imagens/            # Capas reais dos livros e ícones
+│   ├── imagens/            # Capas reais dos livros e ícones
+│   └── sw.js               # Service Worker (cache offline e estratégias Network/Cache-First)
+├── icons/                  # Ícones PWA (16×16 até 512×512, maskable)
+├── splash/                 # Splash screens iOS para iPhone e iPad (portrait + landscape)
 ├── .gitignore
 ├── app.js                  # Configuração do Express, EJS e Mongoose
+├── favicon.ico             # Ícone padrão do navegador
+├── manifest.json           # Web App Manifest (PWA)
+├── meta-tags.html          # Referência das meta tags PWA inseridas no header
 ├── package.json            # Metadados e dependências
 ├── seed.js                 # Carga inicial do banco de dados
 └── README.md               # Documentação técnica do projeto
 ```
+
+---
+
+## 📱 Progressive Web App (PWA)
+
+A aplicação suporta instalação como **app nativo** em dispositivos Android e iOS.
+
+### Funcionalidades PWA implementadas:
+
+| Recurso | Detalhe |
+|---|---|
+| `manifest.json` | Nome, cores, `start_url`, ícones `any` e `maskable` |
+| `public/sw.js` | Service Worker com cache offline |
+| `icons/` | 14 tamanhos de ícone (16 × 16 até 512 × 512) |
+| `splash/` | 20 splash screens para iPhone e iPad (portrait + landscape) |
+| Meta tags iOS | `apple-mobile-web-app-capable`, `apple-touch-icon`, `apple-touch-startup-image` |
+| `theme-color` | Amarelo `#fbc801` integrado à barra do sistema |
+
+### Estratégia do Service Worker:
+
+- **Network-First** para navegação HTML — dados sempre atualizados
+- **Cache-First** para assets estáticos (Bootstrap CSS/JS, ícones, imagens)
+- Limpeza automática de caches antigos ao atualizar a versão (`leitura-magica-v1`)
 
 ---
 
