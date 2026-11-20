@@ -1,4 +1,4 @@
-﻿// Integrantes do Grupo [Polo SLS]:
+// Integrantes do Grupo [Polo SLS]:
 // - Anderson Valadares Pinto (20251PL.TSIAD0018)
 // - Antonio Carlos Davila (20251PL.TSIAD0039)
 // - Leticia Heller Chioato (20251PL.TSIAD0079)
@@ -31,6 +31,17 @@ app.set('views', path.join(__dirname, 'views'));
 
 // Arquivos estáticos (imagens das capas dos livros, estilos)
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Arquivos estáticos PWA (ícones, splash screens e manifest)
+app.use('/icons', express.static(path.join(__dirname, 'icons')));
+app.use('/splash', express.static(path.join(__dirname, 'splash')));
+app.get('/manifest.json', (req, res) => res.sendFile(path.join(__dirname, 'manifest.json')));
+app.get('/favicon.ico', (req, res) => res.sendFile(path.join(__dirname, 'favicon.ico')));
+app.get('/sw.js', (req, res) => {
+  res.setHeader('Service-Worker-Allowed', '/');
+  res.setHeader('Content-Type', 'application/javascript');
+  res.sendFile(path.join(__dirname, 'public', 'sw.js'));
+});
 
 // Parse de corpo de requisições de formulários HTML
 app.use(express.urlencoded({ extended: true }));
