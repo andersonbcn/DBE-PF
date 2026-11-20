@@ -4,6 +4,7 @@
 // - Leticia Heller Chioato (20251PL.TSIAD0079)
 // - Thainá Farias da Silva (20251PL.TSIAD0074)
 
+import 'dotenv/config';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
