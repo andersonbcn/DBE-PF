@@ -1,15 +1,15 @@
 # DBE-PF - Sistema Administrativo de E-commerce (Livraria Leitura Mágica)
 
-**Equipe / Alunos (Polo SLS):**  
-- Anderson Valadares Pinto (20251PL.TSIAD0018)  
-- Antonio Carlos Davila (20251PL.TSIAD0039)  
-- Leticia Heller Chioato (20251PL.TSIAD0079)  
-- Thainá Farias da Silva (20251PL.TSIAD0074)  
+**Equipe / Alunos (Polo SLS):**
+- Anderson Valadares Pinto (20251PL.TSIAD0018)
+- Antonio Carlos Davila (20251PL.TSIAD0039)
+- Leticia Heller Chioato (20251PL.TSIAD0079)
+- Thainá Farias da Silva (20251PL.TSIAD0074)
 
-**Disciplina:** Desenvolvimento Back-End (DBE) - Projeto Final (Semanas 5 e 6)  
-**Professor:** Prof. Dr. Marcelo Siedler  
-**Aplicação Online:** [https://dbe.tsiad.com.br](https://dbe.tsiad.com.br)  
-**Repositório Gitea:** [https://gitea.tsiad.com.br/anderson/DBE-PF.git](https://gitea.tsiad.com.br/anderson/DBE-PF.git)  
+**Disciplina:** Desenvolvimento Back-End (DBE) - Projeto Final (Semanas 5 e 6)
+**Professor:** Prof. Dr. Marcelo Siedler
+**Aplicação Online:** [https://dbe.tsiad.com.br](https://dbe.tsiad.com.br)
+**Repositório Gitea:** [https://gitea.tsiad.com.br/anderson/DBE-PF.git](https://gitea.tsiad.com.br/anderson/DBE-PF.git)
 
 ---
 
@@ -30,6 +30,7 @@ A aplicação foi construída sobre a arquitetura MVC (Model-View-Controller) no
 - **Bootstrap 5.3 & Bootstrap Icons (CDN)**: Framework CSS responsivo para uma interface administrativa moderna e acessível.
 - **Progressive Web App (PWA)**: Manifest, Service Worker e splash screens para instalação como app nativo em Android e iOS.
 - **CloudPanel + Cloudflare (VPS)**: Hospedagem em VPS com proxy reverso Nginx e certificado SSL seguro.
+
 
 ---
 
@@ -63,73 +64,18 @@ Representa o fluxo de vendas e pedidos da loja:
 - `clienteNome` (String, cliente associado)
 - `status` (String, enum: *Pendente, Enviado, Entregue, Cancelado*)
 - `itens` (Array de itens com `titulo`, `preco` e `quantidade`)
-- `total` (Number, valor total calculado da compra)
-- `observacoes` (String, instruções de entrega)
+- `total` (Number, valor total do pedido)
+- `observacoes` (String, observações do pedido)
+
+Todos os modelos utilizam `timestamps` automáticos (`createdAt`, `updatedAt`).
 
 ---
 
-## 📊 Dashboard Administrativo
-
-A tela inicial (`/`) oferece uma visão gerencial do e-commerce:
-1. **Cards de Métricas:** Faturamento Total consolidado, Total de Pedidos, Livros no Acervo e Clientes Ativos.
-2. **Ações Rápidas:** Acesso direto em 1 clique para cadastrar novos livros, clientes e pedidos.
-3. **Tabela de Pedidos Recentes:** Últimos registros com identificação visual do status por cores (*badges*).
-
----
-
-## 📌 Rotas e Operações CRUD com Filtro
-
-Todas as 3 entidades possuem CRUD completo e mecanismo de busca com `RegExp`:
-
-| Entidade | Método | Rota | Descrição |
-|---|---|---|---|
-| **Dashboard** | `GET` | `/` | Página inicial com métricas e pedidos recentes. |
-| **Livros** | `GET` | `/livros` | Listagem geral de todos os livros. |
-| **Livros** | `POST` | `/livros/lst` | **Filtro/Pesquisa** por título utilizando `new RegExp(termo, 'i')`. |
-| **Livros** | `GET` | `/livros/add` | Formulário para cadastrar nova obra. |
-| **Livros** | `POST` | `/livros` | Salva o livro no MongoDB (`Livro.create`). |
-| **Livros** | `GET` | `/livros/detalhe/:id` | Ficha técnica completa do livro com capa. |
-| **Livros** | `GET` | `/livros/edit/:id` | Formulário de edição com ID em modo **read-only** (`findById`). |
-| **Livros** | `POST` | `/livros/edit/:id` | Atualiza no banco (`findByIdAndUpdate`). |
-| **Livros** | `GET` | `/livros/del/:id` | Exclui do MongoDB (`findByIdAndDelete`). |
-| **Clientes** | `GET` | `/clientes` | Listagem de todos os clientes. |
-| **Clientes** | `POST` | `/clientes/lst` | **Filtro/Pesquisa** por nome utilizando `new RegExp(termo, 'i')`. |
-| **Clientes** | `GET` | `/clientes/add` | Formulário de novo cliente com endereço completo. |
-| **Clientes** | `POST` | `/clientes` | Salva o cliente no MongoDB (`Cliente.create`). |
-| **Clientes** | `GET` | `/clientes/detalhe/:id` | Ficha cadastral com endereço do cliente. |
-| **Clientes** | `GET` | `/clientes/edit/:id` | Formulário de edição com ID em modo **read-only** (`findById`). |
-| **Clientes** | `POST` | `/clientes/edit/:id` | Atualiza dados do cliente (`findByIdAndUpdate`). |
-| **Clientes** | `GET` | `/clientes/del/:id` | Exclui cliente do banco (`findByIdAndDelete`). |
-| **Pedidos** | `GET` | `/pedidos` | Listagem tabular de pedidos. |
-| **Pedidos** | `POST` | `/pedidos/lst` | **Filtro/Pesquisa** por cliente, status ou número via `RegExp`. |
-| **Pedidos** | `GET` | `/pedidos/add` | Lançamento de pedido associando cliente e livro. |
-| **Pedidos** | `POST` | `/pedidos` | Salva o pedido no MongoDB (`Pedido.create`). |
-| **Pedidos** | `GET` | `/pedidos/detalhe/:id` | Ficha do pedido com lista de itens e total. |
-| **Pedidos** | `GET` | `/pedidos/edit/:id` | Edição de status e total com ID **read-only** (`findById`). |
-| **Pedidos** | `POST` | `/pedidos/edit/:id` | Atualiza o pedido (`findByIdAndUpdate`). |
-| **Pedidos** | `GET` | `/pedidos/del/:id` | Exclui pedido do banco (`findByIdAndDelete`). |
-
----
-
-## 📂 Estrutura de Diretórios
+## 📁 Estrutura de Pastas
 
 ```
 DBE-PF/
-├── models/
-│   ├── Cliente.js          # Schema e validações de clientes
-│   ├── Livro.js            # Schema, categorias e validações de livros
-│   └── Pedido.js           # Schema, status e itens de pedidos
-├── routes/
-│   ├── clientes.js         # Rotas e controllers de clientes
-│   ├── dashboard.js        # Rota da página inicial administrativa
-│   ├── livros.js           # Rotas e controllers de livros
-│   └── pedidos.js          # Rotas e controllers de pedidos
 ├── views/
-│   ├── clientes/
-│   │   ├── add.ejs         # Cadastro de clientes
-│   │   ├── detalhe.ejs     # Ficha cadastral
-│   │   ├── edit.ejs        # Edição de clientes (ID readonly)
-│   │   └── lst.ejs         # Listagem e busca por Regex
 │   ├── dashboard/
 │   │   └── index.ejs       # Painel administrativo com métricas
 │   ├── livros/
@@ -141,6 +87,11 @@ DBE-PF/
 │   │   ├── add.ejs         # Lançamento de pedidos
 │   │   ├── detalhe.ejs     # Ficha de pedidos e itens
 │   │   ├── edit.ejs        # Atualização de status (ID readonly)
+│   │   └── lst.ejs         # Listagem e busca por Regex
+│   ├── clientes/
+│   │   ├── add.ejs         # Cadastro de clientes
+│   │   ├── detalhe.ejs     # Ficha do cliente
+│   │   ├── edit.ejs        # Edição de clientes (ID readonly)
 │   │   └── lst.ejs         # Listagem e busca por Regex
 │   ├── partials/
 │   │   ├── footer.ejs      # Rodapé padronizado
@@ -190,10 +141,12 @@ A aplicação suporta instalação como **app nativo** em dispositivos Android e
 ## 🚀 Como Executar Localmente
 
 ### Pré-requisitos
+
 - **Node.js 18+**
 - **MongoDB** escutando em `127.0.0.1:27017`
 
 ### Passos:
+
 1. **Clone o repositório:**
    ```bash
    git clone https://gitea.tsiad.com.br/anderson/DBE-PF.git
