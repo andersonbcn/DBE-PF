@@ -15,6 +15,10 @@ import clientesRoutes from './routes/clientes.js';
 import dashboardRoutes from './routes/dashboard.js';
 import livrosRoutes from './routes/livros.js';
 import pedidosRoutes from './routes/pedidos.js';
+import Livro from './models/Livro.js';
+import Cliente from './models/Cliente.js';
+import Pedido from './models/Pedido.js';
+import { livrosIniciais, clientesIniciais, pedidosIniciais } from './seedData.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -82,9 +86,57 @@ app.use((erro, req, res, next) => {
   });
 });
 
+// Popula o banco com dados iniciais se estiver vazio (usando upsert - não apaga dados existentes)
+async function popularSeedSeVazio() {
+  const totalLivros = await Livro.countDocuments();
+  const totalClientes = await Cliente.countDocuments();
+  const totalPedidos = await Pedido.countDocuments();
+
+  if (totalLivros === 0) {
+    for (const livro of livrosIniciais) {
+      await Livro.updateOne(
+        { isbn: livro.isbn },
+        { $set: livro },
+        { upsert: true }
+      );
+    }
+    console.log(`✓ ${livrosIniciais.length} livros sincronizados.`);
+  } else {
+    console.log(`ℹ ${totalLivros} livros já existentes, pulando seed de livros.`);
+  }
+
+  if (totalClientes === 0) {
+    for (const cliente of clientesIniciais) {
+      await Cliente.updateOne(
+        { email: cliente.email },
+        { $set: cliente },
+        { upsert: true }
+      );
+    }
+    console.log(`✓ ${clientesIniciais.length} clientes sincronizados.`);
+  } else {
+    console.log(`ℹ ${totalClientes} clientes já existentes, pulando seed de clientes.`);
+  }
+
+  if (totalPedidos === 0) {
+    for (const pedido of pedidosIniciais) {
+      await Pedido.updateOne(
+        { numero: pedido.numero },
+        { $set: pedido },
+        { upsert: true }
+      );
+    }
+    console.log(`✓ ${pedidosIniciais.length} pedidos sincronizados.`);
+  } else {
+    console.log(`ℹ ${totalPedidos} pedidos já existentes, pulando seed de pedidos.`);
+  }
+}
+
 async function iniciar() {
   await mongoose.connect(MONGODB_URI);
   console.log(`Conectado ao MongoDB com sucesso em ${MONGODB_URI}`);
+
+  await popularSeedSeVazio();
 
   app.listen(PORT, () => {
     console.log(`Servidor Leitura Mágica Admin rodando na porta ${PORT}:`);
