@@ -157,7 +157,8 @@ DBE-PF/
 ├── manifest.json           # Web App Manifest (PWA)
 ├── meta-tags.html          # Referência das meta tags PWA inseridas no header
 ├── package.json            # Metadados e dependências
-├── seed.js                 # Carga inicial do banco de dados
+├── seed.js                 # Carga inicial do banco de dados (comando `npm run seed`)
+├── seedData.js             # Dados iniciais usados automaticamente pelo app.js
 └── README.md               # Documentação técnica do projeto
 ```
 
@@ -204,10 +205,11 @@ A aplicação suporta instalação como **app nativo** em dispositivos Android e
    npm install
    ```
 
-3. **Popule o banco com dados de teste:**
+3. **Popule o banco com dados de teste (opcional):**
    ```bash
    npm run seed
    ```
+   > O `app.js` já popula o banco automaticamente na inicialização se as coleções estiverem vazias (usando `upsert`, não apaga dados existentes). O comando `npm run seed` é útil para forçar a sincronização manualmente.
 
 4. **Inicie o servidor:**
    - Modo padrão:
@@ -229,8 +231,12 @@ A aplicação suporta instalação como **app nativo** em dispositivos Android e
 1. **Proxy Reverso no CloudPanel:**
    - Domínio configurado: `dbe.tsiad.com.br`
    - Redirecionamento configurado para: `http://127.0.0.1:3001`
+
 2. **Execução Contínua via PM2:**
    ```bash
    pm2 start app.js --name "dbe-livraria"
    pm2 save
    ```
+
+3. **População automática do banco:**
+   Ao iniciar, o `app.js` verifica se as coleções (`livros`, `clientes`, `pedidos`) estão vazias e, se estiver, insere automaticamente os dados iniciais via `upsert`. Isso garante que os dados não sumam após reinicialização do MongoDB ou da VPS. Dados já cadastrados no banco são preservados (não são sobrescritos).
