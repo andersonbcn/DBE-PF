@@ -1,5 +1,5 @@
 // Dados iniciais para popular o MongoDB automaticamente se o banco estiver vazio
-// Usado pelo app.js na inicialização para garantir que dados nunca sumam após reinicialização
+// Usado pelo app.js na inicialização e pelo seed.js para sincronização manual
 
 export const livrosIniciais = [
   {
@@ -26,7 +26,7 @@ export const livrosIniciais = [
   },
   {
     titulo: 'A Sabedoria dos Nômades',
-    autor: 'Mariana Souza',
+    autor: 'Yuri Kaminski',
     isbn: '978-85-12345-03-6',
     categoria: 'nao-ficcao',
     preco: 59.9,
@@ -37,7 +37,7 @@ export const livrosIniciais = [
   },
   {
     titulo: 'A Última Trilha Inca',
-    autor: 'Renato Silva',
+    autor: 'Isabela Monteiro',
     isbn: '978-85-12345-04-3',
     categoria: 'nao-ficcao',
     preco: 54.9,
@@ -48,7 +48,7 @@ export const livrosIniciais = [
   },
   {
     titulo: 'Além do Horizonte',
-    autor: 'Beatriz Castro',
+    autor: 'Diego Marques',
     isbn: '978-85-12345-05-0',
     categoria: 'romance',
     preco: 44.9,
@@ -59,7 +59,7 @@ export const livrosIniciais = [
   },
   {
     titulo: 'Desperte Seu Gigante Interior',
-    autor: 'Lucas Mendes',
+    autor: 'Dr. Vinicius Almeida',
     isbn: '978-85-12345-06-7',
     categoria: 'nao-ficcao',
     preco: 48.0,
@@ -70,7 +70,7 @@ export const livrosIniciais = [
   },
   {
     titulo: 'Névoa Digital',
-    autor: 'Alan Turing Jr.',
+    autor: 'Ana Beatriz Souza',
     isbn: '978-85-12345-07-4',
     categoria: 'tecnologia',
     preco: 69.9,
@@ -81,36 +81,91 @@ export const livrosIniciais = [
   },
   {
     titulo: 'O Código da Mente Plena',
-    autor: 'Sofia Ribeiro',
+    autor: 'Dra. Sofia Ramirez',
     isbn: '978-85-12345-08-1',
     categoria: 'academico',
     preco: 62.5,
     estoque: 14,
     descricao:
-      'Um guia científico sobre neurociência aplicada, atenção plena e desempenho cognitivo máximo.',
+      'Um guia científico sobre neurociência aplicada, atenção plena e técnicas modernas para foco e clareza mental.',
     imagem: '/imagens/o_codigo_da_mente_plena.png',
   },
   {
-    titulo: 'O Fio da Memória',
-    autor: 'Fernanda Alves',
+    titulo: 'O Eco do Silêncio',
+    autor: 'Clara Mendonça',
     isbn: '978-85-12345-09-8',
     categoria: 'romance',
-    preco: 47.9,
-    estoque: 9,
+    preco: 42.0,
+    estoque: 16,
     descricao:
-      'Uma teia de lembranças entrelaçadas que revela como o passado molda quem somos hoje.',
-    imagem: '/imagens/o_fio_da_memoria.png',
+      'Uma reflexão poética e envolvente sobre a solidão, os laços familiares e o valor das palavras não ditas.',
+    imagem: '/imagens/o_eco_do_silencio.png',
   },
   {
-    titulo: 'O Jardim das Estrelas',
-    autor: 'Pedro Henrique',
+    titulo: 'O Enigma da Casa Verde',
+    autor: 'Fernanda Oliveira',
     isbn: '978-85-12345-10-4',
+    categoria: 'ficcao',
+    preco: 38.5,
+    estoque: 20,
+    descricao:
+      'Uma releitura contemporânea de suspense e mistério psicológico inspirada nos clássicos da literatura brasileira.',
+    imagem: '/imagens/o_enigma_da_casa_verde.png',
+  },
+  {
+    titulo: 'O Labirinto de Astérion',
+    autor: 'Andre Santos',
+    isbn: '978-85-12345-11-1',
     categoria: 'infantil',
-    preco: 34.9,
+    preco: 35.0,
     estoque: 30,
     descricao:
-      'Uma jornada encantada pelo universo infantil, descobrindo constelações e o poder da imaginação.',
-    imagem: '/imagens/o_jardim_das_estrelas.png',
+      'Uma releitura encantadora e ilustrada da mitologia do Minotauro voltada ao público infantojuvenil.',
+    imagem: '/imagens/o_labirinto_de_asterion.png',
+  },
+  {
+    titulo: 'Retalhos de Ontem',
+    autor: 'Mariana Costa',
+    isbn: '978-85-12345-12-8',
+    categoria: 'romance',
+    preco: 46.9,
+    estoque: 14,
+    descricao:
+      'Memórias costuradas pelo tempo que revelam segredos de família e a força dos recomeços.',
+    imagem: '/imagens/retalhos_de_ontem.png',
+  },
+  {
+    titulo: 'Sob o Céu de Paris',
+    autor: 'Juliette Dubois',
+    isbn: '978-85-12345-13-5',
+    categoria: 'romance',
+    preco: 52.0,
+    estoque: 11,
+    descricao:
+      'Uma história apaixonante pelas ruas e cafés parisienses onde dois destinos se cruzam sob a chuva de outono.',
+    imagem: '/imagens/sob_o_ceu_de_paris.png',
+  },
+  {
+    titulo: 'Synapsia',
+    autor: 'Rafael Torres',
+    isbn: '978-85-12345-14-2',
+    categoria: 'tecnologia',
+    preco: 74.9,
+    estoque: 9,
+    descricao:
+      'Ficção científica cyberpunk que explora interfaces cérebro-computador e os limites entre a consciência humana e digital.',
+    imagem: '/imagens/synapsia.png',
+  },
+  {
+    titulo: 'Vidas Entrelaçadas',
+    autor: 'Luciana Carvalho',
+    isbn: '978-85-12345-15-9',
+    categoria: 'romance',
+    preco: 44.0,
+    estoque: 17,
+    descricao:
+      'Narrativas paralelas de personagens desconhecidos cujas escolhas transformam a vida uns dos outros.',
+    imagem: '/imagens/vidas_entrelacadas.png',
   },
 ];
 

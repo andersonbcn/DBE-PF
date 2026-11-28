@@ -59,7 +59,14 @@ app.locals.formatarPreco = (valor) =>
     currency: 'BRL',
   }).format(Number(valor) || 0);
 
-// Rotas da Aplicação
+// Rotas da Aplicação (desabilita cache HTTP nas páginas dinâmicas)
+app.use((req, res, next) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('Expires', '0');
+  next();
+});
+
 app.use('/', dashboardRoutes);
 app.use('/', livrosRoutes);
 app.use('/', clientesRoutes);
@@ -88,6 +95,14 @@ app.use((erro, req, res, next) => {
 
 // Popula o banco com dados iniciais se estiver vazio (usando upsert - não apaga dados existentes)
 async function popularSeedSeVazio() {
+  // Remove eventuais registros de livros antigos sem capa correspondente
+  const removidos = await Livro.deleteMany({
+    imagem: { $in: ['/imagens/o_jardim_das_estrelas.png', '/imagens/o_fio_da_memoria.png'] },
+  });
+  if (removidos.deletedCount > 0) {
+    console.log(`✓ ${removidos.deletedCount} livro(s) sem capa removido(s).`);
+  }
+
   const totalLivros = await Livro.countDocuments();
   const totalClientes = await Cliente.countDocuments();
   const totalPedidos = await Pedido.countDocuments();
@@ -132,9 +147,26 @@ async function popularSeedSeVazio() {
   }
 }
 
+mongoose.connection.on('disconnected', () => {
+  console.warn('Aviso: conexão com o MongoDB foi perdida.');
+});
+mongoose.connection.on('reconnected', () => {
+  console.log('Conexão com o MongoDB restabelecida.');
+});
+mongoose.connection.on('error', (erro) => {
+  console.error('Erro na conexão com o MongoDB:', erro.message);
+});
+
 async function iniciar() {
-  await mongoose.connect(MONGODB_URI);
-  console.log(`Conectado ao MongoDB com sucesso em ${MONGODB_URI}`);
+  if (!process.env.MONGODB_URI) {
+    console.warn('Aviso: MONGODB_URI não definida no .env; usando localhost sem autenticação.');
+  }
+
+  await mongoose.connect(MONGODB_URI, {
+    serverSelectionTimeoutMS: 5000,
+    heartbeatFrequencyMS: 10000,
+  });
+  console.log('Conectado ao MongoDB com sucesso.');
 
   await popularSeedSeVazio();
 
